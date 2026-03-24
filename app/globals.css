@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "PixelSans";
+  src: url("/assets/fonts/FSPixelSansUnicode-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  --background: #0a0a14;
+  --foreground: #e0e0e8;
+  --pixel-bg: #1e1e2e;
+  --pixel-border: #3a3a5c;
+  --pixel-accent: #4A9EFF;
+  --pixel-accent-green: #4ADE80;
+  --pixel-shadow: #0a0a14;
+  --pixel-surface: #2a2a3e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-pixel-bg: var(--pixel-bg);
+  --color-pixel-border: var(--pixel-border);
+  --color-pixel-accent: var(--pixel-accent);
+  --color-pixel-accent-green: var(--pixel-accent-green);
+  --color-pixel-surface: var(--pixel-surface);
+}
+
+html, body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "PixelSans", monospace;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Pixel art aesthetic */
+* {
+  image-rendering: pixelated;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--pixel-border);
+  border: 2px solid var(--background);
+}
+
+/* Hide body scrollbar — pages manage their own scroll */
+body::-webkit-scrollbar {
+  display: none;
+}
+body {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Pixel button base */
+.pixel-btn {
+  border: 2px solid var(--pixel-border);
+  background: var(--pixel-surface);
+  color: var(--foreground);
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.1s;
+  box-shadow: 2px 2px 0px var(--pixel-shadow);
+  font-family: "PixelSans", monospace;
+}
+.pixel-btn:hover {
+  background: var(--pixel-accent);
+  color: #fff;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px var(--pixel-shadow);
+}
+.pixel-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px var(--pixel-shadow);
+}
+
+.pixel-card {
+  border: 2px solid var(--pixel-border);
+  background: var(--pixel-bg);
+  box-shadow: 2px 2px 0px var(--pixel-shadow);
+}
